@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credit Card Fraud Detection</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #f8fafc;
+            margin: 0;
+            padding: 40px;
+        }
+        .card {
+            max-width: 900px;
+            margin: auto;
+            background: #fff;
+            color: #111827;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+        h1 { margin-top: 0; }
+        .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        .field { display: flex; flex-direction: column; margin-bottom: 10px; }
+        input { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; }
+        button {
+            background: #2563eb; color: white; border: none; padding: 12px 18px;
+            border-radius: 8px; cursor: pointer; font-size: 16px; margin-top: 10px;
+        }
+        .result { margin-top: 20px; padding: 15px; border-radius: 10px; }
+        .success { background: #dcfce7; color: #166534; }
+        .danger { background: #fee2e2; color: #991b1b; }
+        .error { background: #fef2f2; color: #b91c1c; }
+        .note { color: #64748b; font-size: 14px; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Credit Card Fraud Detection</h1>
+        <p>Enter the transaction features to classify the transaction using your trained logistic regression model.</p>
+
+        <form method="post" action="/predict">
+            <div class="grid">
+                <div class="field"><label>Time</label><input name="Time" type="number" step="any" value="{{ values.Time if values else '' }}" /></div>
+                <div class="field"><label>V1</label><input name="V1" type="number" step="any" value="{{ values.V1 if values else '' }}" /></div>
+                <div class="field"><label>V2</label><input name="V2" type="number" step="any" value="{{ values.V2 if values else '' }}" /></div>
+                <div class="field"><label>V3</label><input name="V3" type="number" step="any" value="{{ values.V3 if values else '' }}" /></div>
+                <div class="field"><label>V4</label><input name="V4" type="number" step="any" value="{{ values.V4 if values else '' }}" /></div>
+                <div class="field"><label>V5</label><input name="V5" type="number" step="any" value="{{ values.V5 if values else '' }}" /></div>
+                <div class="field"><label>V6</label><input name="V6" type="number" step="any" value="{{ values.V6 if values else '' }}" /></div>
+                <div class="field"><label>V7</label><input name="V7" type="number" step="any" value="{{ values.V7 if values else '' }}" /></div>
+                <div class="field"><label>V8</label><input name="V8" type="number" step="any" value="{{ values.V8 if values else '' }}" /></div>
+                <div class="field"><label>V9</label><input name="V9" type="number" step="any" value="{{ values.V9 if values else '' }}" /></div>
+                <div class="field"><label>V10</label><input name="V10" type="number" step="any" value="{{ values.V10 if values else '' }}" /></div>
+                <div class="field"><label>V11</label><input name="V11" type="number" step="any" value="{{ values.V11 if values else '' }}" /></div>
+                <div class="field"><label>V12</label><input name="V12" type="number" step="any" value="{{ values.V12 if values else '' }}" /></div>
+                <div class="field"><label>V13</label><input name="V13" type="number" step="any" value="{{ values.V13 if values else '' }}" /></div>
+                <div class="field"><label>V14</label><input name="V14" type="number" step="any" value="{{ values.V14 if values else '' }}" /></div>
+                <div class="field"><label>V15</label><input name="V15" type="number" step="any" value="{{ values.V15 if values else '' }}" /></div>
+                <div class="field"><label>V16</label><input name="V16" type="number" step="any" value="{{ values.V16 if values else '' }}" /></div>
+                <div class="field"><label>V17</label><input name="V17" type="number" step="any" value="{{ values.V17 if values else '' }}" /></div>
+                <div class="field"><label>V18</label><input name="V18" type="number" step="any" value="{{ values.V18 if values else '' }}" /></div>
+                <div class="field"><label>V19</label><input name="V19" type="number" step="any" value="{{ values.V19 if values else '' }}" /></div>
+                <div class="field"><label>V20</label><input name="V20" type="number" step="any" value="{{ values.V20 if values else '' }}" /></div>
+                <div class="field"><label>V21</label><input name="V21" type="number" step="any" value="{{ values.V21 if values else '' }}" /></div>
+                <div class="field"><label>V22</label><input name="V22" type="number" step="any" value="{{ values.V22 if values else '' }}" /></div>
+                <div class="field"><label>V23</label><input name="V23" type="number" step="any" value="{{ values.V23 if values else '' }}" /></div>
+                <div class="field"><label>V24</label><input name="V24" type="number" step="any" value="{{ values.V24 if values else '' }}" /></div>
+                <div class="field"><label>V25</label><input name="V25" type="number" step="any" value="{{ values.V25 if values else '' }}" /></div>
+                <div class="field"><label>V26</label><input name="V26" type="number" step="any" value="{{ values.V26 if values else '' }}" /></div>
+                <div class="field"><label>V27</label><input name="V27" type="number" step="any" value="{{ values.V27 if values else '' }}" /></div>
+                <div class="field"><label>V28</label><input name="V28" type="number" step="any" value="{{ values.V28 if values else '' }}" /></div>
+                <div class="field"><label>Amount</label><input name="Amount" type="number" step="any" value="{{ values.Amount if values else '' }}" /></div>
+            </div>
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if error %}
+            <div class="result error">{{ error }}</div>
+        {% endif %}
+
+        {% if result %}
+            <div class="result {{ color }}">
+                <h3>{{ result }}</h3>
+                <p>Fraud probability: {{ probability|round(2) }}%</p>
+            </div>
+        {% endif %}
+
+        {% if model_error %}
+            <div class="result error">Model load issue: {{ model_error }}</div>
+        {% endif %}
+
+        <p class="note">This UI expects the same feature format used by your trained logistic regression model.</p>
+    </div>
+</body>
+</html>
